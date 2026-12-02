@@ -319,14 +319,11 @@
             <section class="lg-sec rg-sec" id="s-certificaciones" data-seccion="certificaciones" aria-labelledby="h-certificaciones">
               <span class="lg-num" aria-hidden="true">04</span>
               <h2 id="h-certificaciones">Certificaciones</h2>
-              <p class="rg-intro">Marca solo las que estén <strong>vigentes</strong>. Antes de publicarlas podemos pedirte una copia del certificado.</p>
-              <fieldset class="field rg-opciones">
-                <legend class="u-sr">Certificaciones vigentes</legend>
-                <div class="rg-casillas" data-certs></div>
-              </fieldset>
+              <p class="rg-intro">Anota todas, de cualquier tipo. Las confirmaremos contigo antes de publicarlas.</p>
               <div class="field">
-                <label for="r-certs-otras">Otras certificaciones, registros o distintivos</label>
-                <input id="r-certs-otras" name="certificaciones_otras" maxlength="400" placeholder="Ejemplo: Distintivo H, registro sanitario FDA">
+                <label for="r-certs">¿Qué certificaciones tiene tu empresa?</label>
+                <p class="field-help" id="r-certs-ayuda">Escribe una por línea. Si lo sabes, agrega hasta cuándo es vigente o si está en trámite. Ejemplos: ISO 9001 (vigente a 2027), Orgánico USDA, Kosher, Registro FDA, OEA (en trámite). Si aún no tienes ninguna, déjalo en blanco.</p>
+                <textarea id="r-certs" name="certificaciones" rows="5" maxlength="3000" aria-describedby="r-certs-ayuda"></textarea>
               </div>
             </section>
 

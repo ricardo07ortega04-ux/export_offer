@@ -1,6 +1,7 @@
 /* Sur Exporta — formulario de registro de empresas
- * Sin dependencias. Usa los catálogos de data.js (sectores y certificaciones),
- * la lista de regiones de COMCE Nacional y envía a /api/registro.
+ * Sin dependencias. Usa el catálogo de sectores de data.js y la lista de
+ * regiones de COMCE Nacional; las certificaciones son pregunta abierta.
+ * Envía a /api/registro.
  */
 (function () {
   'use strict';
@@ -65,7 +66,6 @@
   // Regiones de venta: la división que usa COMCE Nacional (más simple que una lista de países)
   var REGIONES = ['África', 'América del Norte', 'América Latina y el Caribe', 'Asia y Oceanía', 'Europa', 'Medio Oriente'];
   casillas('[data-regiones]', REGIONES.slice(), 'mercados');
-  casillas('[data-certs]', Object.keys(SE.certificaciones || {}), 'certificaciones');
 
   var selSector = $('[data-sectores]');
   function llenarSectores(tipo) {
@@ -373,7 +373,7 @@
 
   var OPCIONALES = {
     certificaciones: function () {
-      return $$('input[name="certificaciones"]:checked', form).length || valor('certificaciones_otras');
+      return valor('certificaciones');
     }
   };
   function avance() {
@@ -462,7 +462,8 @@
       exporta_desde: $('[data-campo-desde]').hidden ? '' : valor('exporta_desde'),
       porcentaje_exportado: valor('porcentaje_exportado'), padron: valor('padron'),
       mercados: marcadas('mercados'), mercados_otros: valor('mercados_otros'), mercados_interes: valor('mercados_interes'),
-      certificaciones: marcadas('certificaciones'), certificaciones_otras: valor('certificaciones_otras'),
+      // Pregunta abierta: una certificación por línea; COMCE las confirma después del registro
+      certificaciones: valor('certificaciones'),
       resumen_es: valor('resumen_es'), descripcion_es: form.elements.descripcion_es.value, destacado_es: valor('destacado_es'),
       resumen_en: valor('resumen_en'), descripcion_en: form.elements.descripcion_en.value, destacado_en: valor('destacado_en'),
       contacto_nombre: valor('contacto_nombre'), contacto_cargo: valor('contacto_cargo'),

@@ -557,7 +557,7 @@
         ['Mercados de interés', s.mercados_interes]
       ]),
       bloque('Certificaciones', [
-        ['Declaradas', s.certificaciones], ['Otras', s.certificaciones_otras]
+        ['Declaradas', s.certificaciones], ['Otras (formulario anterior)', s.certificaciones_otras]
       ]),
       bloque('Textos', [
         ['Resumen', s.resumen_es], ['Descripción', s.descripcion_es], ['Distintivo', s.destacado_es],
@@ -657,7 +657,15 @@
     if (regiones.length) notas.push('Regiones donde vende: ' + regiones.join(', ') + '. Confirmar los países para la ficha.');
     if (s.mercados_otros) notas.push('Otros países donde vende: ' + s.mercados_otros);
     if (s.mercados_interes) notas.push('Mercados de interés: ' + s.mercados_interes);
-    if ((s.certificaciones || []).length || s.certificaciones_otras) notas.push('Pedir copia de certificados vigentes' + (s.certificaciones_otras ? '. Otras declaradas: ' + s.certificaciones_otras : '') + '.');
+    // Desde dic 2026 las certificaciones son pregunta abierta: las que no están en el catálogo van a las notas
+    var certsNuevas = (s.certificaciones || []).filter(function (n) {
+      return !catalogos.certificaciones.some(function (x) { return norm(x.nombre_es) === norm(n); });
+    });
+    if ((s.certificaciones || []).length || s.certificaciones_otras) {
+      notas.push('Pedir copia de certificados vigentes' +
+        (certsNuevas.length ? '. Declaradas fuera del catálogo (confirmar y, si aplica, darlas de alta): ' + certsNuevas.join('; ') : '') +
+        (s.certificaciones_otras ? '. Otras declaradas: ' + s.certificaciones_otras : '') + '.');
+    }
     if (!s.resumen_en || !s.descripcion_en) notas.push('Traducir los textos al inglés.');
     if (s.logo_path || (s.fotos_paths || []).length) notas.push('Descargar logotipo y fotos de la solicitud y subirlos como logo-' + slugDe(s.marca) + '.webp / foto-' + slugDe(s.marca) + '.webp.');
     if (s.notas) notas.push('Comentario de la empresa: ' + s.notas.replace(/\s+/g, ' '));
