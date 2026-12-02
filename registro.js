@@ -1,6 +1,6 @@
 /* Sur Exporta — formulario de registro de empresas
- * Sin dependencias. Usa los catálogos de data.js (sectores, países y
- * certificaciones) y envía a /api/registro.
+ * Sin dependencias. Usa los catálogos de data.js (sectores y certificaciones),
+ * la lista de regiones de COMCE Nacional y envía a /api/registro.
  */
 (function () {
   'use strict';
@@ -62,7 +62,9 @@
       return '<label class="check"><input type="checkbox" name="' + name + '" value="' + esc(n) + '"><span>' + esc(n) + '</span></label>';
     }).join('');
   }
-  casillas('[data-paises]', Object.keys(SE.paises || {}), 'mercados');
+  // Regiones de venta: la división que usa COMCE Nacional (más simple que una lista de países)
+  var REGIONES = ['África', 'América del Norte', 'América Latina y el Caribe', 'Asia y Oceanía', 'Europa', 'Medio Oriente'];
+  casillas('[data-regiones]', REGIONES.slice(), 'mercados');
   casillas('[data-certs]', Object.keys(SE.certificaciones || {}), 'certificaciones');
 
   var selSector = $('[data-sectores]');
@@ -125,7 +127,7 @@
 
     $('[data-etq-desde]').textContent = servicio ? '¿Desde qué año opera tu empresa?' : '¿Desde qué año exportas?';
     $('[data-campo-desde]').hidden = !servicio && valor('situacion') !== 'exportando';
-    $('[data-etq-mercados]').textContent = servicio ? '¿En qué países tienes clientes hoy?' : '¿A qué países vendes hoy?';
+    $('[data-etq-mercados]').textContent = servicio ? '¿En qué regiones tienes clientes hoy?' : '¿A qué regiones vendes hoy?';
 
     avance();
   }

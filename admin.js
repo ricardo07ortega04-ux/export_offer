@@ -553,7 +553,7 @@
         ['Situación', SITUACION[s.situacion]], [desdeEtq, s.exporta_desde],
         ['Porcentaje exportado', s.porcentaje_exportado !== null ? s.porcentaje_exportado + ' %' : ''],
         ['Padrón de exportadores', PADRON[s.padron]],
-        ['Vende hoy en', s.mercados], ['Otros países', s.mercados_otros],
+        ['Vende hoy en', s.mercados], ['Otros países (formulario anterior)', s.mercados_otros],
         ['Mercados de interés', s.mercados_interes]
       ]),
       bloque('Certificaciones', [
@@ -650,6 +650,11 @@
     notas.unshift('Solicitud de ' + s.contacto_nombre + (s.contacto_cargo ? ' (' + s.contacto_cargo + ')' : '') + ' · ' + s.contacto_email + ' · ' + txt(s.contacto_tel));
     if (s.rfc) notas.push('RFC: ' + s.rfc);
     if (s.socio_comce) notas.push('Socia de COMCE Sur: ' + SOCIO[s.socio_comce]);
+    // Desde dic 2026 el formulario pregunta regiones (no países): no marcan casillas de país, van a las notas
+    var regiones = (s.mercados || []).filter(function (n) {
+      return !catalogos.paises.some(function (x) { return norm(x.nombre_es) === norm(n); });
+    });
+    if (regiones.length) notas.push('Regiones donde vende: ' + regiones.join(', ') + '. Confirmar los países para la ficha.');
     if (s.mercados_otros) notas.push('Otros países donde vende: ' + s.mercados_otros);
     if (s.mercados_interes) notas.push('Mercados de interés: ' + s.mercados_interes);
     if ((s.certificaciones || []).length || s.certificaciones_otras) notas.push('Pedir copia de certificados vigentes' + (s.certificaciones_otras ? '. Otras declaradas: ' + s.certificaciones_otras : '') + '.');
