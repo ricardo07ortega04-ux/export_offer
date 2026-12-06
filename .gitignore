@@ -23,3 +23,6 @@ constancias/
 
 # Node, por si algún día se agregan dependencias
 node_modules/
+
+# Piezas para redes sociales: archivos de trabajo, no se publican en el sitio
+redes/

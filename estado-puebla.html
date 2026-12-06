@@ -452,8 +452,9 @@
       <div class="ep-m-estados">
         <p data-es="Estados" data-en="States">Estados</p>
         <a href="/estado-puebla" aria-current="page">Puebla</a>
-        <span data-es="Tlaxcala, Oaxaca, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente"
-              data-en="Tlaxcala, Oaxaca, Veracruz, Chiapas, Tabasco, Campeche, Yucatán and Quintana Roo: coming soon">Tlaxcala, Oaxaca, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente</span>
+        <a href="/estado-oaxaca">Oaxaca</a>
+        <span data-es="Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente"
+              data-en="Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán and Quintana Roo: coming soon">Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente</span>
       </div>
       <a href="/nosotros" data-es="Nosotros" data-en="About us">Nosotros</a>
       <a href="/#como" data-i18n="navComo">Cómo funciona</a>
@@ -873,7 +874,7 @@
   /* ---------- Menú «Estados» ---------- */
 
   var ESTADOS = [
-    { n: 'Puebla', activo: true }, { n: 'Tlaxcala' }, { n: 'Oaxaca' }, { n: 'Veracruz' }, { n: 'Chiapas' },
+    { n: 'Puebla', activo: true }, { n: 'Tlaxcala' }, { n: 'Oaxaca', href: '/estado-oaxaca' }, { n: 'Veracruz' }, { n: 'Chiapas' },
     { n: 'Tabasco' }, { n: 'Campeche' }, { n: 'Yucatán' }, { n: 'Quintana Roo' }
   ];
   var lista = document.querySelector('[data-lista-estados]');
@@ -881,8 +882,10 @@
     if (!lista) return;
     var pronto = idioma() === 'en' ? 'Coming soon' : 'Próximamente';
     lista.innerHTML = ESTADOS.map(function (e) {
+      var disp = '<small>' + (idioma() === 'en' ? 'Available' : 'Disponible') + '</small>';
       return '<li>' + (e.activo
-        ? '<a href="/estado-puebla" aria-current="page">' + esc(e.n) + '<small>' + (idioma() === 'en' ? 'Available' : 'Disponible') + '</small></a>'
+        ? '<a href="/estado-puebla" aria-current="page">' + esc(e.n) + disp + '</a>'
+        : e.href ? '<a href="' + e.href + '">' + esc(e.n) + disp + '</a>'
         : '<span>' + esc(e.n) + '<small>' + pronto + '</small></span>') + '</li>';
     }).join('');
   }

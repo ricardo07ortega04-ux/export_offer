@@ -456,6 +456,7 @@ const PAGINAS = [
   ['/agenda', '0.5'],
   ['/podcast', '0.5'],
   ['/estado-puebla', '0.7'],
+  ['/estado-oaxaca', '0.7'],
   ['/aviso-de-privacidad', '0.2'],
   ['/politica-de-cookies', '0.2']
 ];
