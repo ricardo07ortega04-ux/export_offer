@@ -1560,3 +1560,34 @@ html.is-ready .hero-inner > * {
   .header, .footer, .filters, .results-bar, .p-form, .hero-globe { display: none !important; }
   body { background: #fff; }
 }
+
+
+/* ---------- Índice de estados (/estados) ---------- */
+.edos-grid { display: grid; gap: var(--space-5); align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .edos-grid { grid-template-columns: 1fr; } }
+.edos-mapa-caja { background: var(--niebla-2); border: 1px solid var(--linea); border-radius: var(--radius-lg); padding: var(--space-3); }
+.edos-mapa { width: 100%; height: auto; display: block; }
+.edos-mapa path { fill: #e3e9f0; stroke: #fff; stroke-width: 0.7; stroke-linejoin: round; }
+.edos-mapa path.sur { fill: #f3e2bd; }
+.edos-mapa path.disp { fill: var(--ocre); transition: fill 0.2s; }
+.edos-mapa a:hover path.disp, .edos-mapa a:focus-visible path.disp { fill: var(--cobalto); }
+.edos-mapa a:focus-visible { outline: none; }
+.edos-leyenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--pizarra); }
+.edos-leyenda > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.edos-punto { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.edos-punto.disp { background: var(--ocre); }
+.edos-punto.sur { background: #f3e2bd; border: 1px solid #e2cd9c; }
+.edos-titulo { font-family: var(--font-text); font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pizarra); margin-bottom: var(--space-2); }
+.edos-titulo + .edos-cards, .edos-titulo + .edos-pronto { margin-bottom: var(--space-4); }
+.edos-cards { display: grid; gap: var(--space-2); }
+.edos-card { display: grid; gap: 0.35rem; padding: var(--space-3); border: 1px solid var(--linea); border-radius: var(--radius-lg); background: var(--blanco); color: var(--tinta); text-decoration: none; box-shadow: var(--shadow-1); transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s; }
+.edos-card:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); border-color: var(--ocre); }
+.edos-card:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
+.edos-estado { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.1; }
+.edos-lema { color: var(--pizarra); }
+.edos-accion { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; font-weight: 700; color: var(--ocre-texto); }
+.edos-accion svg { width: 16px; height: 16px; }
+.edos-pronto { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.edos-pronto li { padding: 0.45rem 0.9rem; border: 1px dashed var(--linea); border-radius: var(--radius-pill); font-size: var(--fs-sm); color: var(--pizarra); background: var(--niebla-2); }
+.edos-nota { color: var(--pizarra); margin-bottom: var(--space-2); }
+@media (prefers-reduced-motion: reduce) { .edos-card:hover { transform: none; } }

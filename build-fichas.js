@@ -30,6 +30,18 @@ const bi = (tag, esTxt, enTxt, cls) =>
 const i18 = (tag, key, cls) =>
   `<${tag}${cls ? ` class="${cls}"` : ''} data-i18n="${key}">${esc(es(key))}</${tag}>`;
 
+/* Imagen para compartir (1200×630, herramientas/genera-og.py). Una empresa nueva sin
+ * imagen propia usa la general del sitio hasta que se genere la suya. */
+function imagenCompartir(archivo, alt) {
+  const img = fs.existsSync(path.join(DIR, archivo)) ? archivo : 'og-sur-exporta.jpg';
+  return `<meta property="og:image" content="${SITIO}/${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta property="og:site_name" content="Sur Exporta">
+<meta name="twitter:card" content="summary_large_image">`;
+}
+
 const icon = (id, cls) => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#${id}"/></svg>`;
 
 const SPRITE = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8')
@@ -51,7 +63,7 @@ function header() {
       </a>
       <nav class="nav" aria-label="Principal">
         ${i18('a', 'navDirectorio').replace('<a ', '<a href="/#directorio" ')}
-        <a href="/estado-puebla" data-es="Estados" data-en="States">Estados</a>
+        <a href="/estados" data-es="Estados" data-en="States">Estados</a>
         <a href="/nosotros" data-es="Nosotros" data-en="About us">Nosotros</a>
         ${i18('a', 'navComo').replace('<a ', '<a href="/#como" ')}
         <a href="/podcast">Podcast</a>
@@ -67,7 +79,7 @@ function header() {
     </div>
     <nav class="nav-mobile" id="nav-mobile" hidden aria-label="Principal (móvil)">
       ${i18('a', 'navDirectorio').replace('<a ', '<a href="/#directorio" ')}
-      <a href="/estado-puebla" data-es="Estados" data-en="States">Estados</a>
+      <a href="/estados" data-es="Estados" data-en="States">Estados</a>
       <a href="/nosotros" data-es="Nosotros" data-en="About us">Nosotros</a>
       ${i18('a', 'navComo').replace('<a ', '<a href="/#como" ')}
       <a href="/podcast">Podcast</a>
@@ -89,7 +101,7 @@ function footer() {
         ${i18('h4', 'footerNav')}
         <ul>
           <li>${i18('a', 'navDirectorio').replace('<a ', '<a href="/#directorio" ')}</li>
-          <li><a href="/estado-puebla" data-es="Estados" data-en="States">Estados</a></li>
+          <li><a href="/estados" data-es="Estados" data-en="States">Estados</a></li>
           <li>${i18('a', 'navComo').replace('<a ', '<a href="/#como" ')}</li>
           <li><a href="/podcast">Podcast</a></li>
           <li>${i18('a', 'navPrograma').replace('<a ', '<a href="/#programa" ')}</li>
@@ -210,6 +222,11 @@ function page(c) {
   const subtitulo = (key) =>
     `<h3 style="font-family:var(--font-text);font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.06em;color:var(--pizarra);margin-bottom:.75rem" data-i18n="${key}">${esc(es(key))}</h3>`;
   const etiquetas = (lista, fn, ultimo) => `<div class="tag-list"${ultimo ? '' : ' style="margin-bottom:1.5rem"'}>${lista.map((v) => `<span class="tag">${esc(fn ? fn(v) : v)}</span>`).join('')}</div>`;
+  // Productos o servicios bilingües: la traducción se usa solo si está completa
+  const traduccion = c.productosEn || [];
+  const productosEn = traduccion.length === c.productos.length ? traduccion : c.productos;
+  const etiquetasProductos = (ultimo) => `<div class="tag-list"${ultimo ? '' : ' style="margin-bottom:1.5rem"'}>${c.productos.map((v, i) =>
+    `<span class="tag" data-es="${esc(v)}" data-en="${esc(productosEn[i])}">${esc(v)}</span>`).join('')}</div>`;
 
   // Sin ningún dato que mostrar (socios sin capacidad registrada) no se pinta el panel
   const panelDatos = !dl ? '' : servicio
@@ -233,11 +250,11 @@ function page(c) {
     ? (c.productos.length ? `<div class="panel" data-reveal style="--d:200ms">
             ${i18('h2', 'profileOffer')}
             ${subtitulo('services')}
-            ${etiquetas(c.productos, null, true)}
+            ${etiquetasProductos(true)}
           </div>` : '')
     : `<div class="panel" data-reveal style="--d:200ms">
             ${i18('h2', 'profileOffer')}
-            ${c.productos.length ? subtitulo('products') + etiquetas(c.productos) : ''}
+            ${c.productos.length ? subtitulo('products') + etiquetasProductos(!c.presentaciones.length) : ''}
             ${c.presentaciones.length ? subtitulo('formats') + etiquetas(c.presentaciones, (m) => m >= 1000 ? (m / 1000) + ' L' : m + ' ml', true) : ''}
           </div>`;
 
@@ -254,6 +271,7 @@ function page(c) {
 <meta property="og:url" content="${SITIO}/empresa-${c.slug}">
 <meta property="og:title" content="${esc(c.marca)} | Sur Exporta">
 <meta property="og:description" content="${esc(c.resumen.es)}">
+${imagenCompartir(`og-empresa-${c.slug}.jpg`, `${c.marca} en Sur Exporta`)}
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -455,6 +473,7 @@ const PAGINAS = [
   ['/contacto', '0.5'],
   ['/agenda', '0.5'],
   ['/podcast', '0.5'],
+  ['/estados', '0.7'],
   ['/estado-puebla', '0.7'],
   ['/estado-oaxaca', '0.7'],
   ['/aviso-de-privacidad', '0.2'],

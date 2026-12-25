@@ -42,6 +42,12 @@
     var s = SE.sectores[id];
     return s ? s[lang] : id;
   }
+  // Productos o servicios en el idioma activo. La traducción se usa solo si está
+  // completa (mismo número de renglones); si no, se muestran en español.
+  function productosDe(c) {
+    var en = c.productosEn || [];
+    return lang === 'en' && en.length && en.length === c.productos.length ? en : c.productos;
+  }
   // Tipo de oferta de una empresa: 'producto' o 'servicio', según su sector
   function tipoDe(c) {
     var s = SE.sectores[c.sector];
@@ -159,10 +165,20 @@
       SE.empresas.forEach(function (c) { c[campo].forEach(function (v) { s[v] = 1; }); });
       return Object.keys(s).length;
     };
+    // Certificaciones y registros mexicanos: aparecen en las fichas, pero no se
+    // cuentan en la cifra de «certificaciones internacionales».
+    var NACIONALES = ['COFEPRIS', 'Libre Venta COFEPRIS', 'NOM-070-SCFI-2016', 'CIDAM', 'COMERCAM', 'Certificado de Origen'];
+    var internacionales = {};
+    SE.empresas.forEach(function (c) {
+      c.certs.forEach(function (v) { if (NACIONALES.indexOf(v) === -1) internacionales[v] = 1; });
+    });
+    var sectores = {};
+    SE.empresas.forEach(function (c) { if (c.sector) sectores[c.sector] = 1; });
     var valores = {
       empresas: SE.empresas.length,
       mercados: unicos('mercados'),
-      certs: unicos('certs'),
+      sectores: Object.keys(sectores).length,
+      certs: Object.keys(internacionales).length,
       // Total de productos y servicios que ofrecen las empresas publicadas
       oferta: SE.empresas.reduce(function (a, c) { return a + c.productos.length; }, 0)
     };
@@ -364,7 +380,7 @@
     function matchesExcept(c, skip) {
       if (state.q) {
         var hay = norm([c.marca, c.razonSocial, c.municipio, c.estado, loc(c.resumen), sector(c.sector), tipoTexto(tipoDe(c)),
-          c.productos.join(' '), c.certs.join(' '), c.mercados.join(' '),
+          c.productos.join(' '), (c.productosEn || []).join(' '), c.certs.join(' '), c.mercados.join(' '),
           c.mercados.map(country).join(' '), c.certs.map(cert).join(' ')].join(' '));
         var terms = norm(state.q).split(/\s+/).filter(Boolean);
         for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
@@ -533,7 +549,7 @@
           '<p class="card-place">' + svg('i-pin') + lugar + '</p>' +
           '<h3 class="card-title"><a href="' + href + '">' + esc(c.marca) + '</a></h3>' +
           '<p class="card-sum">' + esc(loc(c.resumen) || '') + '</p>' +
-          (servicio && c.productos.length ? '<div class="chips">' + chipRow(c.productos, function (v) { return v; }, 'chip-serv', c.slug + '-s') + '</div>' : '') +
+          (servicio && c.productos.length ? '<div class="chips">' + chipRow(productosDe(c), function (v) { return v; }, 'chip-serv', c.slug + '-s') + '</div>' : '') +
           '<div class="chips">' + chipRow(c.mercados, country, 'chip-market', c.slug + '-m') + '</div>' +
           '<div class="chips">' + chipRow(c.certs, cert, 'chip-cert', c.slug + '-c') + '</div>' +
           '<div class="card-metrics">' + metricas + '</div>' +

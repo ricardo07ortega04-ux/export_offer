@@ -98,6 +98,8 @@ const porClave = (filas, campo) => filas.reduce((acc, f) => { acc[f[campo]] = f;
       mercados,
       certs: certificaciones,
       productos: e.productos || [],
+      // Traducción renglón por renglón (26-productos-en.sql); vacía si aún no existe
+      productosEn: e.productos_en || [],
       abv: e.abv,
       presentaciones: e.presentaciones_ml || [],
       logo: existe(`logo-${e.slug}.webp`),

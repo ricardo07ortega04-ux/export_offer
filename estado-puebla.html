@@ -11,6 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Puebla en datos — Sur Exporta">
 <meta property="og:description" content="Conectividad, proveedores y talento: por qué Puebla es el estado que más exporta de la Región Sur de México.">
+<meta property="og:url" content="https://www.sur-exporta.com/estado-puebla">
+<meta property="og:image" content="https://www.sur-exporta.com/og-estado-puebla.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Puebla en el mapa de la Región Sur de México">
+<meta property="og:site_name" content="Sur Exporta">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bodoni-moda-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,6 +66,8 @@
 .ep-drop-menu .ep-drop-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--linea-2); padding-bottom: 0.6rem; margin-bottom: -0.25rem; }
 .ep-drop-menu .ep-drop-head p { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: var(--noche); }
 .ep-drop-menu .ep-drop-head span { font-size: var(--fs-xs); color: var(--pizarra); }
+.ep-drop-head a { font-size: var(--fs-xs); font-weight: 700; color: var(--ocre-texto); text-decoration: none; }
+.ep-drop-head a:hover { text-decoration: underline; }
 .ep-mini path { fill: var(--linea-2); stroke: #fff; stroke-width: 0.6; }
 .ep-mini path.sur { fill: #f3e2bd; }
 .ep-mini path.pue { fill: var(--ocre); }
@@ -427,7 +436,7 @@
           <div class="ep-drop-menu" id="ep-menu-estados" hidden data-drop-menu>
             <div class="ep-drop-head">
               <p data-es="Estados de la Región Sur" data-en="Southern Region states">Estados de la Región Sur</p>
-              <span data-es="9 estados" data-en="9 states">9 estados</span>
+              <a href="/estados" data-es="Ver los 9 estados" data-en="See all 9 states">Ver los 9 estados</a>
             </div>
             <svg class="ep-mini" viewBox="330 200 280 180" aria-hidden="true" data-mapa-mini></svg>
             <ul data-lista-estados></ul>
@@ -455,6 +464,7 @@
         <a href="/estado-oaxaca">Oaxaca</a>
         <span data-es="Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente"
               data-en="Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán and Quintana Roo: coming soon">Tlaxcala, Veracruz, Chiapas, Tabasco, Campeche, Yucatán y Quintana Roo: próximamente</span>
+        <a href="/estados" data-es="Ver todos los estados" data-en="See all states">Ver todos los estados</a>
       </div>
       <a href="/nosotros" data-es="Nosotros" data-en="About us">Nosotros</a>
       <a href="/#como" data-i18n="navComo">Cómo funciona</a>
@@ -796,7 +806,7 @@
         <h4 data-i18n="footerNav">Navegación</h4>
         <ul>
           <li><a href="/#directorio" data-i18n="navDirectorio">Directorio</a></li>
-          <li><a href="/estado-puebla" data-es="Estados" data-en="States">Estados</a></li>
+          <li><a href="/estados" data-es="Estados" data-en="States">Estados</a></li>
           <li><a href="/nosotros" data-es="Nosotros" data-en="About us">Nosotros</a></li>
           <li><a href="/#como" data-i18n="navComo">Cómo funciona</a></li>
           <li><a href="/podcast">Podcast</a></li>

@@ -208,6 +208,7 @@
     $('[data-titulo-capacidad]').textContent = servicio ? 'Trayectoria' : 'Capacidad y exportación';
     $('[data-etiqueta-desde]').textContent = servicio ? 'Opera desde (año)' : 'Exporta desde (año)';
     $('[data-etiqueta-productos]').textContent = servicio ? 'Servicios' : 'Productos';
+    $('[data-etiqueta-productos-en]').textContent = servicio ? 'Servicios en inglés' : 'Productos en inglés';
     if (servicio) $('[data-aritmetica]').hidden = true;
   }
   $('#e-sector').addEventListener('change', ajustarTipo);
@@ -256,6 +257,7 @@
     });
     f.elements.maquila.checked = !!actual.maquila;
     f.elements.productos.value = (actual.productos || []).join('\n');
+    f.elements.productos_en.value = (actual.productos_en || []).join('\n');
     f.elements.presentaciones_ml.value = (actual.presentaciones_ml || []).join(', ');
     f.elements.notas_revision.value = (actual.notas_revision || []).join('\n');
 
@@ -333,6 +335,11 @@
       estatus: f.elements.estatus.value,
       fuente: f.elements.fuente.value.trim() || null
     };
+    // productos_en existe solo después de 26-productos-en.sql: antes de eso no se envía,
+    // para que guardar no falle por una columna desconocida
+    if (!actual || 'productos_en' in actual) {
+      datos.productos_en = f.elements.productos_en.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    }
 
     // Si la empresa pasó de un sector de productos a uno de servicios, los campos
     // ocultos no deben arrastrar datos de mezcal
